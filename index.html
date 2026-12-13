@@ -68,7 +68,7 @@ nav button{background:rgba(13,24,54,.78);backdrop-filter:blur(4px)}
 <div class="card"><h2>¿Qué me toca?</h2><p class="muted">Escribe o elige tu nombre.</p>
 <input id="q" list="names" placeholder="Tu nombre…" autocomplete="off"><datalist id="names"></datalist>
 <div id="qres"></div></div>
-<div class="card"><h3>📌 No olviden</h3><div class="famchips"></div><p class="muted">⚠️ Habrá multa para quienes no vayan con el color de su familia. Queda avisado desde ahora.</p><p class="muted">🍬 Bocaditos: cada familia lleva al menos dos dulces diferentes.</p><p class="muted">🎤 Concurso de talentos a las 10:00 pm, con un representante por familia.</p></div>
+<div class="card"><h3>📌 No olviden</h3><div class="famchips"></div><p class="muted">⚠️ Habrá multa para quienes no vayan con el color de su familia. Queda avisado desde ahora.</p><p class="muted">🍬 Bocaditos: cada familia lleva al menos dos dulces diferentes.</p><p class="muted">🎤 Concurso de talentos a las 10:00 pm, con un representante por familia.</p><p class="muted">📅 19 de diciembre: último día para elegir la comida y reunión virtual para definir puntos importantes.</p><p class="muted">🧾 Hasta el 24 de diciembre: cotizar todo en Materiales. La familia que no cumpla recibirá multa.</p></div>
 <div class="card"><h3>Resumen rápido</h3><p class="muted" id="resumen"></p></div>
 </section>
 
@@ -76,7 +76,9 @@ nav button{background:rgba(13,24,54,.78);backdrop-filter:blur(4px)}
 <div class="card"><h3>🤝 Acuerdos</h3>
 <div class="it"><b>🍬 Bocaditos:</b> cada familia lleva bocaditos, con al menos dos dulces diferentes.</div>
 <div class="it"><b>👕 Colores por familia:</b> cada familia viste su color en los juegos.<div class="famchips"></div><div class="lock">⚠️ Habrá multa para quienes no vayan con el color de su familia. Queda avisado desde ahora.</div></div>
-<div class="it"><b>🎤 Talentos:</b> cada familia presenta un representante a las 10:00 pm.</div></div>
+<div class="it"><b>🎤 Talentos:</b> cada familia presenta un representante a las 10:00 pm.</div>
+<div class="it"><b>🧾 Fechas:</b> la comida se elige como máximo hasta el 19 de diciembre y todo se cotiza hasta el 24. <b>La familia que no haya cumplido recibirá multa.</b></div>
+<div class="it"><b>💻 Reunión virtual:</b> 19 de diciembre, para definir puntos importantes (hora por definir).</div></div>
 <div id="prog"></div></section>
 <section id="t-piramide"><h2>Pirámide de responsabilidades</h2><p class="muted">Toca a una persona para ver su rol y con quién se coordina. Toca el nombre de una comisión para ver qué hace.</p>
 <div class="card"><div class="pyr" id="pyr"></div></div><div id="pdet"></div>
@@ -88,6 +90,10 @@ nav button{background:rgba(13,24,54,.78);backdrop-filter:blur(4px)}
 <div id="fform" style="display:none;text-align:left"><input id="fn" placeholder="Tu nombre"><select id="fw"><option value="31">Almuerzo del 31</option><option value="c31">Cena del 31</option><option value="1">Almuerzo del 1.º</option></select><input id="fd" placeholder="Plato que propones"><input id="fo" placeholder="Nota breve (opcional)"><button class="b" id="fsend">Enviar propuesta</button></div></div>
 <div class="card org-only"><h3>Propuestas recibidas</h3><div id="flist"></div></div></section>
 
+<section id="t-materiales"><h2>Materiales y cuotas 🧾</h2>
+<div class="card"><div id="matcd" class="lock"></div><p class="muted">Anota todo lo que se necesite con su precio. No hay límite: agrega cuanto quieras. Ejemplo: «Pavo 2 kilos» · S/ 20.</p>
+<input id="mi" placeholder="Material o ingrediente (ej. Pavo 2 kilos)"><div class="row"><input id="mp" class="grow" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Precio (S/)"><select id="mc" class="grow"></select></div><input id="mw" placeholder="Tu nombre"><button class="b" id="madd">Agregar a la lista</button></div>
+<div class="card"><h3>Lista de materiales</h3><div id="mlist"></div><div id="mtot"></div></div></section>
 <section id="t-juegos"><h2>Juegos y talentos 🎮</h2>
 <div class="card"><h3>👕 Equipos por colores</h3><p class="muted">Cada familia juega con su color.</p><div class="famchips"></div><div class="lock">⚠️ Habrá multa para quienes no vayan con el color de su familia. Queda avisado desde ahora.</div></div>
 <div class="card"><h3>🎤 Concurso de talentos</h3><p class="muted">31 de diciembre, 10:00 pm. Cada familia presenta a un representante con su talento; después siguen los juegos.</p>
@@ -130,14 +136,14 @@ const COMM={org:{t:'Organizadores generales',i:'⭐'},compras:{t:'Compras',i:'�
 const KEYS=['org','compras','alm31','deco','cena31','limp1','juegos','brindis','limp2','alm1','libre'];
 const DESC={org:'Coordinan toda la fiesta, eligen los juegos y reciben los avisos de cada comisión.',
 compras:'Consiguen los materiales para Decoración y Brindis, y apoyan con las compras de los almuerzos, guiándose por las listas que les pase cada comisión.',
-alm31:'Preparan el almuerzo del 31 para todos según la comida elegida (la elección de comidas cierra el 20 de diciembre).',
+alm31:'Preparan el almuerzo del 31 para todos según la comida elegida (la elección de comidas cierra el 19 de diciembre).',
 deco:'Adornan la sala para recibir el Año Nuevo y pasan su lista de adornos y materiales a Compras.',
-cena31:'Preparan la cena del 31 para todos según la comida elegida (la elección cierra el 20 de diciembre) y avisan qué insumos necesitan.',
+cena31:'Preparan la cena del 31 para todos según la comida elegida (la elección cierra el 19 de diciembre) y avisan qué insumos necesitan.',
 limp1:'Ayudan a dejar la casa limpia y ordenada después de las celebraciones; apoyo activo cuando toca limpiar.',
 juegos:'Revisa y consigue lo necesario para los juegos familiares y coordina los colores asignados a cada equipo.',
 brindis:'Prepara las uvas, el vino y lo necesario para el brindis de las campanadas del 31, coordinando su lista con Compras.',
 limp2:'Continúan con el orden y la limpieza para dejar la casa en su mejor estado tras las actividades; equipo de limpieza siempre activo.',
-alm1:'Preparan el almuerzo del 1 de enero para todos según lo elegido (la elección cierra el 20 de diciembre) y pasan sus requerimientos a tiempo.',
+alm1:'Preparan el almuerzo del 1 de enero para todos según lo elegido (la elección cierra el 19 de diciembre) y pasan sus requerimientos a tiempo.',
 libre:'Apoyan donde haga falta durante la fiesta.'};
 const openC=new Set();
 const P=(n,c,r)=>({n,c,r});
@@ -157,7 +163,7 @@ unlock:{food:false,games:false},ends:new Date(2026,11,11).getTime(),bought:false
 shop:[{t:'Pollo y carnes',d:false},{t:'Bebidas',d:true},{t:'Frutas para el ponche',d:false}],
 decoL:[{t:'Globos dorados y plateados',d:false},{t:'Guirnalda "2027"',d:false}],
 adult:[{t:'Brindis de medianoche',d:false},{t:'Música para bailar',d:false}]};
-let cfg=JSON.parse(JSON.stringify(DEF)),food=[],games=[],sugs=[],talent=[],me='',sel='',isOrg=false;
+let cfg=JSON.parse(JSON.stringify(DEF)),food=[],games=[],sugs=[],talent=[],mats=[],me='',sel='',isOrg=false;
 try{me=localStorage.getItem('me54')||''}catch(e){}
 const FOOD0=[{id:'s1',day:'31',who:'Mamá',dish:'Pavo al horno',note:'Con puré de manzana',votes:['Pedro']},{id:'s2',day:'31',who:'Antonio',dish:'Lomo saltado',note:'',votes:[]},{id:'s3',day:'1',who:'Evelyn',dish:'Caldo de gallina',note:'Para el recalentado',votes:[]}];
 const GAME0=[{id:'g1',who:'Luis',name:'Reto de mímica',url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ',votes:[]}];
@@ -166,7 +172,7 @@ const byC=c=>cfg.people.filter(p=>p.c===c),lead=c=>byC(c)[0];
 const orgOf=c=>{const o=byC('org'),i=KEYS.indexOf(c)-1;return o.length&&i>=0?o[i%o.length]:null};
 const find=n=>cfg.people.find(p=>norm(p.n)===norm(n)),findAll=n=>cfg.people.filter(p=>norm(p.n)===norm(n));
 /* Tabs */
-const TABS=[['inicio','🏠 Inicio'],['programa','📅 Programa'],['piramide','🔺 Pirámide'],['comida','🍽️ Comida'],['juegos','🎮 Juegos'],['regalos','🎁 Regalos'],['sugerencias','💡 Sugerencias'],['org','⚙️ Organizador']];
+const TABS=[['inicio','🏠 Inicio'],['programa','📅 Programa'],['piramide','🔺 Pirámide'],['comida','🍽️ Comida'],['materiales','🧾 Materiales'],['juegos','🎮 Juegos'],['regalos','🎁 Regalos'],['sugerencias','💡 Sugerencias'],['org','⚙️ Organizador']];
 $('#tabs').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" class="${k==='org'?'org-only':''}">${l}</button>`).join('');
 function go(k){$$('section').forEach(s=>s.classList.toggle('on',s.id==='t-'+k));$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));scrollTo(0,0)}
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
@@ -180,14 +186,14 @@ const CFG=window.APP_CONFIG||{};let sb=null,PIN='';
 async function rpcW(op,tbl,id,col,data){const{error}=await sb.rpc('org_write',{p_pin:PIN,p_op:op,p_tbl:tbl,p_id:id,p_col:col,p_data:data});
 if(error){msg(/PIN/.test(error.message)?'Código de organizador incorrecto':'No se pudo guardar');return false}return true}
 function save(patch){cfg={...cfg,...patch};renderAll();if(sb)rpcW('set','cfg','main',null,cfg).then(load)}
-function putDoc(col,o){o.id=crypto.randomUUID();o.ts=Date.now();if(!sb){({food,games,sugs,talent})[col].push(o);return renderAll()}
+function putDoc(col,o){o.id=crypto.randomUUID();o.ts=Date.now();if(!sb){({food,games,sugs,talent,mat:mats})[col].push(o);return renderAll()}
 const{id,ts,...data}=o;
 (col==='games'?rpcW('set','items',id,col,data):sb.from('items').insert({id,col,data,ts}).then(r=>{if(r.error){msg('No se pudo guardar');return false}return true})).then(load)}
 function upDoc(col,o){if(!sb)return renderAll();const{id,ts,...data}=o;rpcW('set','items',id,col,data).then(load)}
 function delDoc(col,id){rpcW('delete','items',id,col,{}).then(load)}
 async function load(){if(!sb)return;const[a,b]=await Promise.all([sb.from('cfg').select('data').eq('id','main').maybeSingle(),sb.from('items').select('*')]);
 if(a.error||b.error){$('#offline').style.display='block';return}$('#offline').style.display='none';if(a.data)cfg={...DEF,...a.data.data};
-const L=c=>b.data.filter(r=>r.col===c).map(r=>({...r.data,id:r.id,ts:Number(r.ts)}));food=L('food');games=L('games');sugs=L('sugs');talent=L('talent');renderAll()}
+const L=c=>b.data.filter(r=>r.col===c).map(r=>({...r.data,id:r.id,ts:Number(r.ts)}));food=L('food');games=L('games');sugs=L('sugs');talent=L('talent');mats=L('mat');renderAll()}
 /* Person info */
 function lines(p){const c=p.c,l=lead(c);let h='';
 if(c==='libre'){h='<li>No tienes comisión fija: apoya donde haga falta y avisa a un organizador si surge algo.</li>'}
@@ -218,12 +224,12 @@ const locked=k=>!(cfg.unlock[k]||Date.now()>=cfg.ends);
 function lockBox(k){if(!locked(k))return'<div class="lock">🗳️ ¡Votación abierta! Toca “Votar” en tu propuesta favorita.</div>';
 const d=Math.max(0,cfg.ends-Date.now()),s=Math.floor(d/1e3);
 return `<div class="lock">🔒 Votación bloqueada hasta que todos suban sus ideas · se abre en ${Math.floor(s/86400)} d ${Math.floor(s%86400/3600)} h ${Math.floor(s%3600/60)} min</div>`}
-const DL=new Date(2026,11,21).getTime();
-function cdText(){const s=Math.floor(Math.max(0,DL-Date.now())/1e3);return `${Math.floor(s/86400)} d ${Math.floor(s%86400/3600)} h ${Math.floor(s%3600/60)} min ${s%60} s`}
+const DL=new Date(2026,11,20).getTime(),DL2=new Date(2026,11,25).getTime();
+function cdText(T=DL){const s=Math.floor(Math.max(0,T-Date.now())/1e3);return `${Math.floor(s/86400)} d ${Math.floor(s%86400/3600)} h ${Math.floor(s%3600/60)} min ${s%60} s`}
 const foodOpen=()=>Date.now()<DL,gamesOpen=()=>Date.now()>=DL||isOrg;
-function renderLocks(){const o=foodOpen();$('#foodcd').innerHTML=o?`⏳ Las propuestas se reciben hasta el 20 de diciembre · quedan <b>${cdText()}</b>`:'🔒 El plazo para dar propuestas terminó el 20 de diciembre.';$('#fopen').disabled=!o;if(!o)$('#fform').style.display='none';
+function renderLocks(){renderMatCd();const o=foodOpen();$('#foodcd').innerHTML=o?`⏳ Las propuestas se reciben hasta el 19 de diciembre · quedan <b>${cdText()}</b>`:'🔒 El plazo para dar propuestas terminó el 19 de diciembre.';$('#fopen').disabled=!o;if(!o)$('#fform').style.display='none';
 const w=$('#gwait'),pub=Date.now()>=DL;w.style.display=pub?'none':'block';
-w.innerHTML=isOrg?`👀 Vista del organizador. Los demás verán los juegos el 20 de diciembre · faltan <b>${cdText()}</b>`:`🎁 ¡Sorpresa! Los juegos se revelarán el 20 de diciembre<br><b style="font-size:1.4rem">${cdText()}</b>`;
+w.innerHTML=isOrg?`👀 Vista del organizador. Los demás verán los juegos el 19 de diciembre · faltan <b>${cdText()}</b>`:`🎁 ¡Sorpresa! Los juegos se revelarán el 19 de diciembre<br><b style="font-size:1.4rem">${cdText()}</b>`;
 const gv=gamesOpen();if(gv!==renderLocks.gv){renderLocks.gv=gv;renderGames()}}
 /* Comida */
 function voteBtn(col,o,k){const n=o.votes.length,mine=me&&o.votes.includes(me),L=locked(k);
@@ -283,7 +289,7 @@ if(x){const q=sugs.find(z=>z.id===x.dataset.sx);if(!q)return;if(sb)delDoc('sugs'
 const FAM=[{k:'atencio',n:'Familia Atencio',c:'Rojo',h:'#e53935'},{k:'yosuel',n:'Familia Yosuel',c:'Celeste',h:'#4fc3f7'},{k:'jaime',n:'Familia Jaime',c:'Verde',h:'#43a047',x:'Doris'},{k:'antonio',n:'Familia Antonio',c:'Amarillo',h:'#fdd835'},{k:'mari',n:'Familia Mari',c:'Blanco',h:'#f5f5f5'}];
 const dot=h=>`<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${h};border:1px solid rgba(255,255,255,.7);vertical-align:-2px"></span>`;
 function renderFam(){$$('.famchips').forEach(e=>e.innerHTML=FAM.map(f=>`<span class="chip" style="cursor:default">${dot(f.h)} ${esc(f.n.replace('Familia ',''))} = <b>${f.c}</b>${f.x?' ('+esc(f.x)+')':''}</span>`).join(''))}
-const PROG=[['🛒 Antes de la fiesta',[['Del 29 de dic hasta la mañana del 31 (máx. 10:00 am)','Compras: conseguir lo necesario, con las listas que pasa cada comisión','compras']]],
+const PROG=[['📌 Fechas clave',[['19 de diciembre','🍽️ Último día para elegir la comida',''],['19 de diciembre','💻 Reunión virtual para definir puntos importantes (hora por definir)',''],['24 de diciembre','🧾 Último día para cotizar todo en Materiales. La familia que no cumpla recibirá multa','']]],['🛒 Antes de la fiesta',[['Del 29 de dic hasta la mañana del 31 (máx. 10:00 am)','Compras: conseguir lo necesario, con las listas que pasa cada comisión','compras']]],
 ['🎆 31 de diciembre',[['10:00 am – 1:00 pm','🍲 Almuerzo del 31','alm31'],['Hasta las 6:00 pm','🎈 Decoración lista: sala adornada','deco'],['6:00 pm – 9:00 pm','🍽️ Cena del 31','cena31'],['9:00 pm','🎲 Primera parte de los juegos','juegos'],['10:00 pm','🎤 Concurso de talentos (un representante por familia); luego siguen los juegos',''],['11:50 pm','🥂 El grupo de Brindis se prepara para recibir el Año Nuevo','brindis'],['12:00 am','🎉 ¡Feliz 2027! Brindis y festejo',''],['Después de festejar','🎁 Intercambio de regalos y luego se terminan los juegos','juegos'],['Después de los juegos','🥳 Compartir, hasta la hora que decidan','']]],
 ['☀️ 1.º de enero',[['Temprano','🧹 Limpieza (1) junto con Compras, para empezar a cocinar el almuerzo',['limp1','compras']],['Hora por definir','🥘 Almuerzo del 1.º','alm1'],['Después del almuerzo','✨ Limpieza (2): devolver la casa a todo su esplendor','limp2']]]];
 function renderProg(){$('#prog').innerHTML=PROG.map(([t,a])=>`<div class="card"><h3>${esc(t)}</h3>`+a.map(([h,e,c])=>`<div class="it"><span class="tag">${esc(h)}</span> <b>${esc(e)}</b>${c?`<div class="muted">${[].concat(c).map(k=>COMM[k].t+': '+esc(byC(k).map(p=>p.n).join(', ')||'—')).join(' · ')}</div>`:''}</div>`).join('')+'</div>').join('')}
@@ -292,6 +298,19 @@ $('#tl').innerHTML=FAM.map(f=>{const x=last[f.k];return `<div class="it row">${d
 const s=$('#tf');if(!s.options.length)s.innerHTML=FAM.map(f=>`<option value="${f.k}">${esc(f.n)} · ${f.c}</option>`).join('')}
 $('#tsend').onclick=()=>{const r=$('#tn').value.trim();if(!r)return msg('Escribe el nombre del representante');putDoc('talent',{fam:$('#tf').value,rep:r,talent:$('#tt').value.trim()});$('#tn').value='';$('#tt').value='';msg('¡Representante registrado!')};
 $('#tl').onclick=e=>{const x=e.target.closest('[data-tx]');if(!x)return;if(sb)delDoc('talent',x.dataset.tx);else{talent=talent.filter(q=>q.id!==x.dataset.tx);renderAll()}};
+/* Materiales y cuotas */
+const money=n=>'S/ '+(Math.round(n*100)/100).toFixed(2);
+const matOpen=()=>Date.now()<DL2||isOrg;
+function renderMatCd(){const el=$('#matcd');if(!el)return;const o=Date.now()<DL2;el.innerHTML=o?`⏳ Cotizaciones hasta el 24 de diciembre · quedan <b>${cdText(DL2)}</b><br>La familia que no cumpla recibirá multa.`:'🔒 El plazo para cotizar terminó el 24 de diciembre.';$('#madd').disabled=!matOpen()}
+function renderMat(){const se=$('#mc');if(!se.options.length)se.innerHTML='<option value="">Sin comisión específica</option>'+KEYS.filter(k=>k!=='org'&&k!=='libre').map(k=>`<option value="${k}">${COMM[k].i} ${COMM[k].t}</option>`).join('');
+const a=[...mats].sort((x,y)=>(x.ts||0)-(y.ts||0)),P=m=>Number(m.price)||0;
+$('#mlist').innerHTML=a.map(m=>`<div class="it row"><div class="grow"><b>${esc(m.item)}</b>${COMM[m.c]?` <span class="tag">${esc(COMM[m.c].t)}</span>`:''}<div class="muted">${esc(m.who||'')}</div></div><b>${money(P(m))}</b><div class="org-only"><button class="chip" data-mx="${esc(m.id)}" aria-label="Quitar">✕</button></div></div>`).join('')||'<p class="muted">Aún no hay materiales. ¡Agrega el primero!</p>';
+const tot=a.reduce((t,m)=>t+P(m),0),by={};a.forEach(m=>{if(COMM[m.c])by[m.c]=(by[m.c]||0)+P(m)});
+$('#mtot').innerHTML=a.length?`<div class="lock"><b>Total: ${money(tot)}</b> · ${a.length} ítem${a.length===1?'':'s'}<br>Cuota referencial por familia (÷ ${FAM.length}): <b>${money(tot/FAM.length)}</b></div><div>${Object.entries(by).map(([k,v])=>`<span class="chip" style="cursor:default">${esc(COMM[k].t)}: ${money(v)}</span>`).join('')}</div>`:''}
+$('#madd').onclick=()=>{if(!matOpen())return msg('El plazo para cotizar terminó');const i=$('#mi').value.trim(),p=parseFloat($('#mp').value),w=$('#mw').value.trim();
+if(!i)return msg('Escribe el material');if(!(p>=0)||p>100000)return msg('Escribe un precio válido');if(!w)return msg('Escribe tu nombre');
+putDoc('mat',{item:i,price:p,c:$('#mc').value,who:w});$('#mi').value='';$('#mp').value='';msg('Agregado a la lista')};
+$('#mlist').onclick=e=>{const x=e.target.closest('[data-mx]');if(!x)return;if(sb)delDoc('mat',x.dataset.mx);else{mats=mats.filter(q=>q.id!==x.dataset.mx);renderAll()}};
 /* Organizador */
 function renderOrg(){$('#u-food').checked=cfg.unlock.food;}
 function fillOrg(){
@@ -304,7 +323,7 @@ $('#savepairs').onclick=()=>{const o={};$('#ta-pairs').value.split('\n').forEach
 $('#orgbtn').onclick=()=>{$('#pinbox').style.display=$('#pinbox').style.display==='none'?'block':'none'};
 $('#pinok').onclick=async()=>{const v=$('#pin').value;let ok;if(sb){const r=await sb.rpc('org_check',{p_pin:v});ok=r.data===true}else ok=v==='7887';if(ok){PIN=v;isOrg=true;document.body.classList.add('org');$('#pinbox').style.display='none';$('#pin').value='';fillOrg();renderLocks();msg('Modo Organizador activado');go('org')}else msg('Código incorrecto')};
 /* Render */
-function renderAll(){renderInicio();renderPyr();renderFood();renderGames();renderGift();renderSug();renderFam();renderProg();renderTalent();renderOrg();renderLocks();if(isOrg&&!document.activeElement.closest('#t-org'))fillOrg()}
+function renderAll(){renderInicio();renderPyr();renderFood();renderGames();renderGift();renderSug();renderFam();renderProg();renderTalent();renderMat();renderOrg();renderLocks();if(isOrg&&!document.activeElement.closest('#t-org'))fillOrg()}
 /* Arranque */
 food=FOOD0.map(x=>({...x,ts:1}));games=GAME0.map(x=>({...x,ts:1}));
 go('inicio');renderAll();tick();setInterval(tick,1000);
