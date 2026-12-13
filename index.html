@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¡Feliz 2027! Familia Atencio</title>
+<style>
+:root{--bg:#fbf8f1;--card:#fff;--ink:#1d2433;--mut:#6b7280;--line:#e8e2d3;--acc:#c8962b;--acc2:#1f3a5f;--ok:#2f855a;--hl:#fff4d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161f;--card:#1b2130;--ink:#eef0f5;--mut:#9aa3b5;--line:#2b3347;--acc:#e0b04a;--acc2:#8fb3e8;--ok:#6fcf97;--hl:#3a3220;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161f;--card:#1b2130;--ink:#eef0f5;--mut:#9aa3b5;--line:#2b3347;--acc:#e0b04a;--acc2:#8fb3e8;--ok:#6fcf97;--hl:#3a3220;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{text-align:center;padding:26px 16px 18px;color:#fff;background:linear-gradient(rgba(8,12,36,.5),rgba(8,12,36,.62)),url(assets/header.jpg) center/cover}
+h1{margin:0;font-size:1.7rem;line-height:1.2;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}h1 span{color:#f2c14e}
+.sub{color:#e6e8f0;margin:4px 0 14px;font-size:.95rem}
+#cd{display:flex;gap:8px;justify-content:center}#cd div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;min-width:62px}#cd b{display:block;font-size:1.4rem;color:#f2c14e}#cd small{color:#e6e8f0;font-size:.7rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line)}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+:root[data-theme="dark"] nav button.on,:root:not([data-theme="light"]) nav button.on{color:#10151f}
+main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+h2{font-size:1.25rem;margin:6px 0 2px}h3{margin:0 0 4px;font-size:1.1rem}h4{margin:0 0 6px;font-size:.95rem}
+.muted{color:var(--mut);font-size:.9rem;margin:2px 0}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin:4px 0}
+textarea{min-height:120px}
+button.b{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--acc2);color:#fff;cursor:pointer;margin:4px 4px 4px 0}
+:root[data-theme="dark"] button.b,:root:not([data-theme="light"]) button.b{color:#10151f}
+button.b.alt{background:transparent;color:var(--acc2);border:1px solid var(--acc2)}button.b.wa{background:#1fa855;color:#fff}button.b:disabled{opacity:.45;cursor:not-allowed}
+a.b{display:inline-block;text-decoration:none;font:inherit;border-radius:10px;padding:8px 12px;background:var(--acc);color:#1d2433;margin-top:6px}
+.chip{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 11px;margin:3px;cursor:pointer}
+.chip.sel{background:var(--acc);color:#1d2433;border-color:var(--acc);box-shadow:0 0 0 3px var(--hl);font-weight:600}.chip.hl{background:var(--hl);border-color:var(--acc)}
+.pyr.has .chip:not(.sel):not(.hl){opacity:.35}
+.top{text-align:center;max-width:70%;margin:0 auto 6px;background:linear-gradient(var(--hl),transparent);border-radius:20px 20px 4px 4px;padding:8px}
+.vl{width:2px;height:14px;background:var(--acc);margin:0 auto}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(min-width:640px){.g4{grid-template-columns:repeat(4,1fr)}}
+.com{border:1px solid var(--line);border-radius:14px;padding:8px;background:var(--card)}
+.lock{background:var(--hl);border:1px dashed var(--acc);border-radius:12px;padding:10px;margin:8px 0;font-size:.92rem}
+.it{border-top:1px solid var(--line);padding:10px 0}.it:first-child{border-top:0}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>.grow{flex:1;min-width:0}
+.vt{margin-left:auto;font-size:.85rem;color:var(--mut)}
+.tag{font-size:.72rem;background:var(--hl);border-radius:6px;padding:2px 6px;color:var(--acc2)}
+.done{text-decoration:line-through;color:var(--mut)}
+.org-only{display:none}body.org .org-only{display:block}body.org nav .org-only{display:inline-block}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--acc2);color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:9;max-width:90%}
+footer{text-align:center;padding:10px}footer button{background:none;border:0;color:var(--mut);font-size:.8rem;cursor:pointer;text-decoration:underline}
+.sw{display:flex;align-items:center;gap:8px}.sw input{width:auto}
+form-like{display:block}
+.warn{background:#fdecea;color:#7a1f16;border-radius:10px;padding:8px 12px;font-size:.88rem;margin:8px 0;display:none}
+
+html:root:root{--bg:#0b1630;--card:rgba(13,24,54,.84);--ink:#eef0f5;--mut:#b2bcd3;--line:rgba(255,255,255,.18);--acc:#f2c14e;--acc2:#9ec1ff;--hl:rgba(242,193,78,.17);--ok:#6fcf97;color-scheme:dark}
+body{background:#0b1630}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(6,12,32,.4),rgba(6,12,32,.68)),url(assets/bg.jpg) center/cover no-repeat}
+nav{background:linear-gradient(rgba(6,10,26,.55),rgba(6,10,26,.55)),url(assets/nav.jpg) center/cover;border-bottom:1px solid rgba(242,193,78,.4)}
+nav button{background:rgba(13,24,54,.78);backdrop-filter:blur(4px)}
+.card{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#msg{color:#10151f}
+  .pyr.has .cb{opacity:1!important}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+</style></head><body>
+<header><h1>¡Feliz <span>2027</span>! Familia Atencio</h1>
+<p class="sub">Fiesta de Año Nuevo · 31 de diciembre y 1.º de enero</p>
+<div id="cd"></div></header>
+<nav id="tabs"></nav>
+<main>
+<div class="warn" id="offline">Estás sin conexión a la base compartida: lo que escribas solo se verá en tu pantalla.</div>
+
+<section id="t-inicio">
+<div class="card"><h2>¿Qué me toca?</h2><p class="muted">Escribe o elige tu nombre.</p>
+<input id="q" list="names" placeholder="Tu nombre…" autocomplete="off"><datalist id="names"></datalist>
+<div id="qres"></div></div>
+<div class="card"><h3>Resumen rápido</h3><p class="muted" id="resumen"></p></div>
+</section>
+
+<section id="t-piramide"><h2>Pirámide de responsabilidades</h2><p class="muted">Toca a una persona para ver su rol y con quién se coordina. Toca el nombre de una comisión para ver qué hace.</p>
+<div class="card"><div class="pyr" id="pyr"></div></div><div id="pdet"></div>
+<button class="b alt" id="editMem">✏️ Editar integrantes</button></section>
+
+<section id="t-comida"><h2>Propuestas de comida 🍽️</h2>
+<div class="card" style="text-align:center"><div id="foodcd" class="lock"></div>
+<button class="b" id="fopen">🍴 Dar mi propuesta</button>
+<div id="fform" style="display:none;text-align:left"><input id="fn" placeholder="Tu nombre"><select id="fw"><option value="31">Almuerzo del 31</option><option value="c31">Cena del 31</option><option value="1">Almuerzo del 1.º</option></select><input id="fd" placeholder="Plato que propones"><input id="fo" placeholder="Nota breve (opcional)"><button class="b" id="fsend">Enviar propuesta</button></div></div>
+<div class="card org-only"><h3>Propuestas recibidas</h3><div id="flist"></div></div></section>
+
+<section id="t-juegos"><h2>Juegos de la fiesta 🎮</h2><p class="muted">Estos son los juegos que eligió el organizador. Mira el video para ver cómo se juega.</p>
+<div class="card org-only"><h3 id="gtitle">Agregar juego</h3><input id="gl" type="url" placeholder="Enlace de TikTok o YouTube (https://…)"><input id="gn" placeholder="Nombre del juego"><textarea id="gd" placeholder="Instrucciones (puedes dejarlas para después)"></textarea>
+<button class="b" id="gadd">Guardar juego</button><button class="b alt" id="gcancel" style="display:none">Cancelar</button></div>
+<div id="gwait" class="card" style="text-align:center"></div><div id="gcards"></div></section>
+
+<section id="t-regalos"><h2>Intercambio de regalos 🎁</h2>
+<div class="card"><p class="muted">El sorteo ya se hizo. Elige tu nombre y descubre a quién le regalas.</p>
+<select id="gsel"></select><button class="b" id="gshow">Ver a quién me toca</button>
+<div id="gres"></div></div></section>
+
+<section id="t-sugerencias"><h2>Sugerencias 💡</h2><p class="muted">¿Se te ocurre un juego, algo para agregar a la comida u otra idea? Escríbela aquí y se le avisa a la comisión que corresponde.</p>
+<div class="card"><input id="sn" placeholder="Tu nombre"><select id="sc"></select><textarea id="st" style="min-height:80px" placeholder="Tu sugerencia (ej. agregar ensalada rusa al almuerzo, un juego de mímica…)"></textarea><button class="b" id="ssend">Enviar sugerencia</button></div>
+<div id="sgroups"></div></section>
+
+<section id="t-org" class="org-only"><h2>Modo Organizador</h2>
+<div class="card"><h3>Votaciones</h3>
+<label class="sw"><input type="checkbox" id="u-food"> Desbloquear votación de comida</label>
+<button class="b alt" id="rst">Reiniciar cuenta de 7 días desde hoy</button></div>
+<div class="card"><h3>Integrantes</h3><p class="muted">Una persona por línea: <b>Nombre | comisión | rol</b>. Comisiones: org, compras, alm31, deco, cena31, limp1, juegos, brindis, limp2, alm1, libre. La primera persona de cada comisión es su líder; un nombre puede repetirse en dos comisiones.</p>
+<textarea id="ta-p"></textarea><button class="b" id="savem">Guardar integrantes</button></div>
+<div class="card"><h3>Pares del sorteo</h3><p class="muted">Una línea por par: <b>Quien regala &gt; A quién le toca</b></p>
+<textarea id="ta-pairs"></textarea><button class="b" id="savepairs">Guardar pares</button></div></section>
+</main>
+<footer><button id="orgbtn">Modo Organizador</button>
+<div id="pinbox" style="display:none"><input id="pin" type="password" inputmode="numeric" placeholder="Código" style="max-width:160px"><button class="b" id="pinok">Entrar</button></div></footer>
+<div id="msg"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const COMM={org:{t:'Organizadores generales',i:'⭐'},compras:{t:'Compras',i:'🛒'},alm31:{t:'Almuerzo del 31',i:'🍲'},deco:{t:'Decoración',i:'🎈'},cena31:{t:'Cena del 31',i:'🍽️'},limp1:{t:'Limpieza (1)',i:'🧹'},juegos:{t:'Juegos (materiales)',i:'🎲'},brindis:{t:'Brindis',i:'🥂'},limp2:{t:'Limpieza (2)',i:'🧽'},alm1:{t:'Almuerzo del 1.º',i:'🥘'},libre:{t:'Apoyo general',i:'🙌'}};
+const KEYS=['org','compras','alm31','deco','cena31','limp1','juegos','brindis','limp2','alm1','libre'];
+const DESC={org:'Coordinan toda la fiesta, eligen los juegos y reciben los avisos de cada comisión.',
+compras:'Consiguen los materiales para Decoración y Brindis, y apoyan con las compras de los almuerzos, guiándose por las listas que les pase cada comisión.',
+alm31:'Preparan el almuerzo del 31 para todos según la comida elegida (la elección de comidas cierra el 20 de diciembre).',
+deco:'Adornan la sala para recibir el Año Nuevo y pasan su lista de adornos y materiales a Compras.',
+cena31:'Preparan la cena del 31 para todos según la comida elegida (la elección cierra el 20 de diciembre) y avisan qué insumos necesitan.',
+limp1:'Ayudan a dejar la casa limpia y ordenada después de las celebraciones; apoyo activo cuando toca limpiar.',
+juegos:'Revisa y consigue lo necesario para los juegos familiares y coordina los colores asignados a cada equipo.',
+brindis:'Prepara las uvas, el vino y lo necesario para el brindis de las campanadas del 31, coordinando su lista con Compras.',
+limp2:'Continúan con el orden y la limpieza para dejar la casa en su mejor estado tras las actividades; equipo de limpieza siempre activo.',
+alm1:'Preparan el almuerzo del 1 de enero para todos según lo elegido (la elección cierra el 20 de diciembre) y pasan sus requerimientos a tiempo.',
+libre:'Apoyan donde haga falta durante la fiesta.'};
+const openC=new Set();
+const P=(n,c,r)=>({n,c,r});
+const people0=[P('Luis','org','Organizador general'),P('Camila','org','Organizadora general'),
+P('Baty','compras','Líder de compras'),P('Josué','compras','Integrante'),
+P('Doris','alm31','Líder del almuerzo del 31'),P('Camila','alm31','Integrante'),P('Antonio','alm31','Integrante'),
+P('Janeth','deco','Líder de decoración'),P('Valentina','deco','Integrante (adolescente)'),P('Pool','deco','Integrante'),
+P('Maritza','cena31','Líder de la cena del 31'),P('Ruth','cena31','Integrante'),P('Jaime','cena31','Integrante'),
+P('Carlos','limp1','Líder de limpieza'),P('Eduard','limp1','Integrante (adolescente)'),
+P('Luis','juegos','Encargado de juegos'),P('Densi','brindis','Encargada del brindis'),
+P('Alfredo','limp2','Líder de limpieza'),P('Eduard','limp2','Integrante (adolescente)'),
+P('Evelyn','alm1','Líder del almuerzo del 1.º'),P('Nicol','alm1','Integrante'),P('Joshi','alm1','Integrante'),
+P('Papá','libre','Apoyo general'),P('Mamá','libre','Apoyo general'),P('Cata','libre','Apoyo general'),P('Rafael','libre','Apoyo general'),P('Mathias','libre','Apoyo general'),P('Fabián','libre','Apoyo general'),P('Lua','libre','Apoyo general')];
+const PAIRS={'Alfredo':'Jaime','Papá':'Nicol','Mamá':'Lua','Evelyn':'Alfredo','Jaime':'Fabián','Cata':'Papá','Rafael':'Antonio','Joshi':'Eduard','Ruth':'Josué','Pool':'Camila','Baty':'Janeth','Mathias':'Carlos','Antonio':'Baty','Janeth':'Mathias','Luis':'Densi','Valentina':'Cata','Eduard':'Ruth','Doris':'Maritza','Camila':'Pool','Carlos':'Luis','Fabián':'Doris','Nicol':'Mamá','Maritza':'Evelyn','Lua':'Joshi','Densi':'Rafael','Josué':'Valentina'};
+const DEF={people:people0,pairs:PAIRS,kitchen:{n:'',p:''},games:{n:'',p:''},deco:{n:'',p:''},
+unlock:{food:false,games:false},ends:new Date(2026,11,11).getTime(),bought:false,
+shop:[{t:'Pollo y carnes',d:false},{t:'Bebidas',d:true},{t:'Frutas para el ponche',d:false}],
+decoL:[{t:'Globos dorados y plateados',d:false},{t:'Guirnalda "2027"',d:false}],
+adult:[{t:'Brindis de medianoche',d:false},{t:'Música para bailar',d:false}]};
+let cfg=JSON.parse(JSON.stringify(DEF)),food=[],games=[],sugs=[],me='',sel='',isOrg=false;
+try{me=localStorage.getItem('me54')||''}catch(e){}
+const FOOD0=[{id:'s1',day:'31',who:'Mamá',dish:'Pavo al horno',note:'Con puré de manzana',votes:['Pedro']},{id:'s2',day:'31',who:'Antonio',dish:'Lomo saltado',note:'',votes:[]},{id:'s3',day:'1',who:'Evelyn',dish:'Caldo de gallina',note:'Para el recalentado',votes:[]}];
+const GAME0=[{id:'g1',who:'Luis',name:'Reto de mímica',url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ',votes:[]}];
+function msg(t){const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(()=>m.style.display='none',2600)}
+const byC=c=>cfg.people.filter(p=>p.c===c),lead=c=>byC(c)[0];
+const orgOf=c=>{const o=byC('org'),i=KEYS.indexOf(c)-1;return o.length&&i>=0?o[i%o.length]:null};
+const find=n=>cfg.people.find(p=>norm(p.n)===norm(n)),findAll=n=>cfg.people.filter(p=>norm(p.n)===norm(n));
+/* Tabs */
+const TABS=[['inicio','🏠 Inicio'],['piramide','🔺 Pirámide'],['comida','🍽️ Comida'],['juegos','🎮 Juegos'],['regalos','🎁 Regalos'],['sugerencias','💡 Sugerencias'],['org','⚙️ Organizador']];
+$('#tabs').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" class="${k==='org'?'org-only':''}">${l}</button>`).join('');
+function go(k){$$('section').forEach(s=>s.classList.toggle('on',s.id==='t-'+k));$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));scrollTo(0,0)}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
+/* Countdown */
+function tick(){const d=Math.max(0,new Date(2027,0,1)-Date.now()),s=Math.floor(d/1e3);
+const v=[['días',Math.floor(s/86400)],['horas',Math.floor(s%86400/3600)],['min',Math.floor(s%3600/60)],['seg',s%60]];
+$('#cd').innerHTML=d?v.map(([l,n])=>`<div><b>${n}</b><small>${l}</small></div>`).join(''):'<div><b>🎉 ¡Feliz 2027!</b></div>';
+['food','games'].forEach(k=>{});renderLocks()}
+/* Persistence */
+const CFG=window.APP_CONFIG||{};let sb=null,PIN='';
+async function rpcW(op,tbl,id,col,data){const{error}=await sb.rpc('org_write',{p_pin:PIN,p_op:op,p_tbl:tbl,p_id:id,p_col:col,p_data:data});
+if(error){msg(/PIN/.test(error.message)?'Código de organizador incorrecto':'No se pudo guardar');return false}return true}
+function save(patch){cfg={...cfg,...patch};renderAll();if(sb)rpcW('set','cfg','main',null,cfg).then(load)}
+function putDoc(col,o){o.id=crypto.randomUUID();o.ts=Date.now();if(!sb){({food,games,sugs})[col].push(o);return renderAll()}
+const{id,ts,...data}=o;
+(col==='games'?rpcW('set','items',id,col,data):sb.from('items').insert({id,col,data,ts}).then(r=>{if(r.error){msg('No se pudo guardar');return false}return true})).then(load)}
+function upDoc(col,o){if(!sb)return renderAll();const{id,ts,...data}=o;rpcW('set','items',id,col,data).then(load)}
+function delDoc(col,id){rpcW('delete','items',id,col,{}).then(load)}
+async function load(){if(!sb)return;const[a,b]=await Promise.all([sb.from('cfg').select('data').eq('id','main').maybeSingle(),sb.from('items').select('*')]);
+if(a.error||b.error){$('#offline').style.display='block';return}$('#offline').style.display='none';if(a.data)cfg={...DEF,...a.data.data};
+const L=c=>b.data.filter(r=>r.col===c).map(r=>({...r.data,id:r.id,ts:Number(r.ts)}));food=L('food');games=L('games');sugs=L('sugs');renderAll()}
+/* Person info */
+function lines(p){const c=p.c,l=lead(c);let h='';
+if(c==='libre'){h='<li>No tienes comisión fija: apoya donde haga falta y avisa a un organizador si surge algo.</li>'}
+else if(c==='org'){const cs=KEYS.slice(1).filter(k=>orgOf(k)&&orgOf(k).n===p.n);
+h=`<li>Coordinas con: ${cs.map(k=>COMM[k].t+(lead(k)?' (líder: '+esc(lead(k).n)+')':'')).join(', ')||'las otras personas organizadoras'}.</li><li>Entre organizadores se avisan los imprevistos generales.</li>`}
+else if(l&&l.n===p.n){const o=orgOf(c);h=`<li>Cuando tu equipo termine o haya un imprevisto, avisas a <b>${esc(o?o.n:'tu organizador')}</b>.</li><li>Tú reúnes a tu equipo y le pasas el mensaje.</li>`}
+else{const o=orgOf(c);h=`<li>Cuando termines o si surge un imprevisto, avisa a <b>${esc(l?l.n:'tu líder')}</b> (líder de tu comisión).</li><li>Tu líder lo comunica a ${esc(o?o.n:'los organizadores')}.</li>`}
+return h}
+function card(p){const m=byC(p.c).filter(x=>x.n!==p.n);
+return `<div class="card"><h3>${esc(p.n)}</h3><p class="muted">${COMM[p.c].i} ${COMM[p.c].t} · ${esc(p.r||'Integrante')}</p>
+<p class="muted">${esc(DESC[p.c]||'')}</p><p><b>Tu equipo:</b> ${m.map(x=>esc(x.n)).join(', ')||'—'}</p><b>A quién avisas:</b><ul>${lines(p)}</ul></div>`}
+/* Inicio */
+function renderInicio(){$('#names').innerHTML=[...new Set(cfg.people.map(p=>p.n))].map(n=>`<option value="${esc(n)}">`).join('');
+const ps=findAll($('#q').value);$('#qres').innerHTML=ps.length?ps.map(x=>card(x)).join(''):($('#q').value?'<p class="muted">No encuentro ese nombre. Revisa cómo está escrito o pide al organizador que lo agregue.</p>':'');
+$('#resumen').textContent=`${new Set(cfg.people.map(p=>norm(p.n))).size} personas en ${KEYS.length-1} comisiones · ${food.length} propuestas de comida · ${games.length} juegos elegidos.`}
+$('#q').oninput=e=>{const p=find(e.target.value);if(p){me=p.n;try{localStorage.setItem('me54',me)}catch(e){}}renderInicio()};
+/* Pirámide */
+function renderPyr(){const s=find(sel),conn=new Set();
+if(s)findAll(sel).forEach(s=>{byC(s.c).forEach(x=>conn.add(x.n));const o=orgOf(s.c);if(o)conn.add(o.n);if(s.c==='org')KEYS.slice(1).forEach(k=>{if(orgOf(k)&&orgOf(k).n===s.n&&lead(k))conn.add(lead(k).n)})});
+const ch=p=>`<button class="chip ${s&&p.n===s.n?'sel':s&&conn.has(p.n)?'hl':''}" data-n="${esc(p.n)}">${esc(p.n)}</button>`;
+$('#pyr').className='pyr'+(s?' has':'');
+$('#pyr').innerHTML=`<div class="top"><h4>${COMM.org.i} ${COMM.org.t}</h4><p class="muted">${esc(DESC.org)}</p>${byC('org').map(ch).join('')}</div><div class="vl"></div><div class="g4">${KEYS.slice(1).map(k=>`<div class="com"><h4><button class="chip cb" style="margin:0" data-com="${k}">${COMM[k].i} ${COMM[k].t} ${openC.has(k)?'▾':'▸'}</button></h4>${openC.has(k)?`<p class="muted">${esc(DESC[k])}</p>`:''}${byC(k).map(ch).join('')}</div>`).join('')}</div>`;
+$('#pdet').innerHTML=s?findAll(sel).map(x=>card(x)).join(''):''}
+$('#pyr').onclick=e=>{const cm=e.target.closest('[data-com]');if(cm){const k=cm.dataset.com;openC.has(k)?openC.delete(k):openC.add(k);return renderPyr()}const b=e.target.closest('.chip[data-n]');if(b){sel=sel===b.dataset.n?'':b.dataset.n;renderPyr()}};
+$('#editMem').onclick=()=>isOrg?go('org'):msg('Activa el Modo Organizador (al final de la página)');
+/* Locks */
+const locked=k=>!(cfg.unlock[k]||Date.now()>=cfg.ends);
+function lockBox(k){if(!locked(k))return'<div class="lock">🗳️ ¡Votación abierta! Toca “Votar” en tu propuesta favorita.</div>';
+const d=Math.max(0,cfg.ends-Date.now()),s=Math.floor(d/1e3);
+return `<div class="lock">🔒 Votación bloqueada hasta que todos suban sus ideas · se abre en ${Math.floor(s/86400)} d ${Math.floor(s%86400/3600)} h ${Math.floor(s%3600/60)} min</div>`}
+const DL=new Date(2026,11,21).getTime();
+function cdText(){const s=Math.floor(Math.max(0,DL-Date.now())/1e3);return `${Math.floor(s/86400)} d ${Math.floor(s%86400/3600)} h ${Math.floor(s%3600/60)} min ${s%60} s`}
+const foodOpen=()=>Date.now()<DL,gamesOpen=()=>Date.now()>=DL||isOrg;
+function renderLocks(){const o=foodOpen();$('#foodcd').innerHTML=o?`⏳ Las propuestas se reciben hasta el 20 de diciembre · quedan <b>${cdText()}</b>`:'🔒 El plazo para dar propuestas terminó el 20 de diciembre.';$('#fopen').disabled=!o;if(!o)$('#fform').style.display='none';
+const w=$('#gwait'),pub=Date.now()>=DL;w.style.display=pub?'none':'block';
+w.innerHTML=isOrg?`👀 Vista del organizador. Los demás verán los juegos el 20 de diciembre · faltan <b>${cdText()}</b>`:`🎁 ¡Sorpresa! Los juegos se revelarán el 20 de diciembre<br><b style="font-size:1.4rem">${cdText()}</b>`;
+const gv=gamesOpen();if(gv!==renderLocks.gv){renderLocks.gv=gv;renderGames()}}
+/* Comida */
+function voteBtn(col,o,k){const n=o.votes.length,mine=me&&o.votes.includes(me),L=locked(k);
+return `<button class="b alt" style="padding:6px 10px" data-vote="${col}:${o.id}:${k}" ${L?'disabled':''}>${L?'🔒':mine?'✅ Quitar voto':'👍 Votar'}</button><span class="vt">${n} voto${n===1?'':'s'}</span>`}
+const FL={'31':'Almuerzo del 31','c31':'Cena del 31','1':'Almuerzo del 1.º'};
+function renderFood(){const a=[...food].sort((x,y)=>(x.ts||0)-(y.ts||0));$('#flist').innerHTML=a.map(f=>`<div class="it"><span class="tag">${esc(FL[f.day]||f.day)}</span> <b>${esc(f.dish)}</b> <span class="muted">· ${esc(f.who)}</span>${f.note?`<div class="muted">${esc(f.note)}</div>`:''}</div>`).join('')||'<p class="muted">Aún no hay propuestas.</p>'}
+$('#fopen').onclick=()=>{const f=$('#fform');f.style.display=f.style.display==='none'?'block':'none'};
+$('#fsend').onclick=()=>{if(!foodOpen())return msg('El plazo ya terminó');const n=$('#fn').value.trim(),d=$('#fd').value.trim();if(!n||!d)return msg('Escribe tu nombre y el plato');putDoc('food',{day:$('#fw').value,who:n,dish:d,note:$('#fo').value.trim(),votes:[]});['#fn','#fd','#fo'].forEach(x=>$(x).value='');$('#fform').style.display='none';msg('¡Gracias! Tu propuesta fue enviada')};
+document.addEventListener('click',e=>{
+const v=e.target.closest('[data-vote]');if(v){const[col,id,k]=v.dataset.vote.split(':');if(locked(k))return;if(!me)return msg('Primero elige tu nombre en Inicio');
+const o=(col==='food'?food:games).find(x=>x.id===id);if(!o)return;o.votes=o.votes.includes(me)?o.votes.filter(x=>x!==me):[...o.votes,me];upDoc(col,o);return}
+const a=e.target.closest('[data-add]');if(a){const f=$('#ff'+a.dataset.add),n=f.querySelector('.fn').value.trim(),d=f.querySelector('.fd').value.trim();
+if(!n||!d)return msg('Escribe tu nombre y el plato');putDoc('food',{day:a.dataset.add,who:n,dish:d,note:f.querySelector('.fo').value.trim(),votes:[]});f.querySelectorAll('input').forEach(i=>i.value='');msg('¡Propuesta subida!');return}
+const w=e.target.closest('[data-wa]');if(w){const d=w.dataset.wa,a=food.filter(f=>f.day===d);
+wa(cfg.kitchen,`🍽️ Propuestas para el almuerzo del ${d==='1'?'1.º de enero':'31 de diciembre'}:\n`+(a.map(f=>`• ${f.dish} (${f.who})${f.votes.length?' – '+f.votes.length+' votos':''}`).join('\n')||'(sin propuestas aún)'))}
+const l=e.target.closest('[data-ladd]');if(l){const k=l.dataset.ladd,i=$('#in-'+k),t=i.value.trim();if(!t)return;const key=k==='shop'?'shop':k==='deco'?'decoL':'adult';save({[key]:[...cfg[key],{t,d:false}]});i.value=''}
+const c=e.target.closest('[data-lt]');if(c){const[key,i]=c.dataset.lt.split(':');const arr=cfg[key].map((x,j)=>j==i?{...x,d:!x.d}:x);save({[key]:arr})}
+const r=e.target.closest('[data-ld]');if(r){const[key,i]=r.dataset.ld.split(':');save({[key]:cfg[key].filter((x,j)=>j!=i)})}});
+function wa(c,text){const ph=String(c.p||'').replace(/\D/g,'');if(!ph)return msg('Falta el número de '+(c.n||'la persona encargada')+'. Configúralo en Modo Organizador.');
+window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(text),'_blank','noopener')}
+/* Juegos */
+function plat(u){try{const h=new URL(u).hostname.replace('www.','');if(/tiktok\.com$/.test(h))return'TikTok';if(/youtube\.com$|youtu\.be$/.test(h))return'YouTube'}catch(e){}return''}
+let editG='';
+function resetG(){editG='';['#gl','#gn','#gd'].forEach(s=>$(s).value='');$('#gtitle').textContent='Agregar juego';$('#gcancel').style.display='none'}
+$('#gadd').onclick=()=>{const u=$('#gl').value.trim(),n=$('#gn').value.trim();if(!n||!u)return msg('Pon el nombre y el enlace del juego');if(!/^https:\/\//.test(u)||!plat(u))return msg('El enlace debe ser https de TikTok o YouTube');
+const o=games.find(g=>g.id===editG);const d={...(o||{}),name:n,url:u,desc:$('#gd').value.trim(),votes:(o&&o.votes)||[]};
+if(o){Object.assign(o,d);upDoc('games',o)}else putDoc('games',d);resetG();msg('Juego guardado')};
+$('#gcancel').onclick=resetG;
+function renderGames(){if(typeof gamesOpen==='function'&&!gamesOpen()){$('#gcards').innerHTML='';return}const a=[...games].sort((x,y)=>(x.ts||0)-(y.ts||0));
+$('#gcards').innerHTML=a.map(g=>`<div class="card"><span class="tag">${plat(g.url)||'Video'}</span><h3>${esc(g.name)}</h3>
+<a class="b" href="${/^https:\/\//.test(g.url)?esc(g.url):'#'}" target="_blank" rel="noopener noreferrer">▶ Ver cómo se juega</a>
+<h4 style="margin-top:10px">Instrucciones</h4><p class="muted" style="white-space:pre-wrap">${g.desc?esc(g.desc):'Las instrucciones se agregarán pronto.'}</p>
+<div class="org-only"><button class="b alt" data-ge="${esc(g.id)}">✏️ Editar</button><button class="b alt" data-gx="${esc(g.id)}">🗑️ Quitar</button></div></div>`).join('')||'<p class="muted">El organizador aún no ha publicado juegos.</p>'}
+$('#gcards').onclick=e=>{const x=e.target.closest('[data-gx]'),ed=e.target.closest('[data-ge]');
+if(x){const g=games.find(q=>q.id===x.dataset.gx);if(!g)return;if(sb)delDoc('games',g.id);else{games=games.filter(q=>q!==g);renderAll()}}
+if(ed){const g=games.find(q=>q.id===ed.dataset.ge);if(!g)return;editG=g.id;$('#gl').value=g.url;$('#gn').value=g.name;$('#gd').value=g.desc||'';$('#gtitle').textContent='Editando: '+g.name;$('#gcancel').style.display='';scrollTo(0,0)}};
+/* Regalos */
+function renderGift(){const v=$('#gsel').value||me;$('#gsel').innerHTML='<option value="">Elige tu nombre…</option>'+Object.keys(cfg.pairs).map(n=>`<option ${n===v?'selected':''}>${esc(n)}</option>`).join('')}
+$('#gshow').onclick=()=>{const n=$('#gsel').value;if(!n)return msg('Elige tu nombre');const r=cfg.pairs[n];
+$('#gres').innerHTML=r?`<div class="lock" style="text-align:center">Le regalas a<br><b style="font-size:1.4rem">🎁 ${esc(r)}</b><br><button class="b alt" id="hide">Ocultar</button></div>`:'<p class="muted">No hay un par registrado para ese nombre.</p>';
+const h=$('#hide');if(h)h.onclick=()=>$('#gres').innerHTML=''};
+$('#gsel').onchange=()=>$('#gres').innerHTML='';
+/* Sugerencias */
+function renderSug(){const se=$('#sc');if(!se.options.length)se.innerHTML=KEYS.filter(k=>k!=='libre').map(k=>`<option value="${k}">${COMM[k].i} ${COMM[k].t}</option>`).join('');
+const g={};sugs.forEach(x=>(g[x.c]=g[x.c]||[]).push(x));
+$('#sgroups').innerHTML=KEYS.filter(k=>g[k]).map(k=>{const a=g[k].sort((x,y)=>(x.ts||0)-(y.ts||0)),p=a.filter(x=>!x.sent).length;
+return `<div class="card"><h3>${COMM[k].i} ${COMM[k].t} <span class="tag">${p} por avisar</span></h3><p class="muted">Equipo: ${esc(byC(k).map(q=>q.n).join(', ')||'—')}</p>`+
+a.map(x=>`<div class="it"><b>${esc(x.text)}</b> <span class="muted">· ${esc(x.who)}</span>${x.sent?' <span class="tag">✅ avisado</span>':''}<div class="org-only"><button class="b alt" data-ss="${esc(x.id)}">${x.sent?'Desmarcar':'Marcar avisado'}</button><button class="b alt" data-sx="${esc(x.id)}">🗑️ Quitar</button></div></div>`).join('')+
+`<button class="b wa" data-sw="${k}">📲 Avisar a ${COMM[k].t}</button></div>`}).join('')||'<p class="muted">Aún no hay sugerencias. ¡Sé la primera persona!</p>'}
+$('#ssend').onclick=()=>{const n=$('#sn').value.trim(),t=$('#st').value.trim();if(!n||!t)return msg('Escribe tu nombre y tu sugerencia');putDoc('sugs',{who:n,c:$('#sc').value,text:t,sent:false});$('#st').value='';msg('¡Gracias! Tu sugerencia quedó registrada')};
+$('#sgroups').onclick=e=>{const w=e.target.closest('[data-sw]'),t=e.target.closest('[data-ss]'),x=e.target.closest('[data-sx]');
+if(w){const k=w.dataset.sw,a=sugs.filter(q=>q.c===k&&!q.sent);if(!a.length)return msg('Todas las sugerencias ya fueron avisadas');
+const nm=byC(k).map(q=>q.n).join(', ');window.open('https://wa.me/?text='+encodeURIComponent('Hola '+(nm||'equipo')+' 👋 Sugerencias para '+COMM[k].t+':\n'+a.map(q=>'• '+q.text+' ('+q.who+')').join('\n')),'_blank','noopener')}
+if(t){const q=sugs.find(z=>z.id===t.dataset.ss);if(q){q.sent=!q.sent;upDoc('sugs',q);renderSug()}}
+if(x){const q=sugs.find(z=>z.id===x.dataset.sx);if(!q)return;if(sb)delDoc('sugs',q.id);else{sugs=sugs.filter(z=>z!==q);renderAll()}}};
+/* Organizador */
+function renderOrg(){$('#u-food').checked=cfg.unlock.food;}
+function fillOrg(){
+$('#ta-p').value=cfg.people.map(p=>`${p.n} | ${p.c} | ${p.r||''}`).join('\n');$('#ta-pairs').value=Object.entries(cfg.pairs).map(([a,b])=>`${a} > ${b}`).join('\n')}
+$('#u-food').onchange=e=>save({unlock:{...cfg.unlock,food:e.target.checked}});
+$('#rst').onclick=()=>{save({ends:Date.now()+7*864e5,unlock:{food:false,games:false}});msg('Cuenta de 7 días reiniciada')};
+$('#savem').onclick=()=>{const a=$('#ta-p').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(x=>x[0]).map(x=>({n:x[0],c:KEYS.includes(x[1])?x[1]:'compras',r:x[2]||'Integrante'}));
+if(a.filter(p=>p.c==='org').length<1)return msg('Necesitas al menos un organizador (org)');save({people:a});msg('Integrantes guardados')};
+$('#savepairs').onclick=()=>{const o={};$('#ta-pairs').value.split('\n').forEach(l=>{const[a,b]=l.split('>').map(x=>x.trim());if(a&&b)o[a]=b});save({pairs:o});msg('Pares guardados')};
+$('#orgbtn').onclick=()=>{$('#pinbox').style.display=$('#pinbox').style.display==='none'?'block':'none'};
+$('#pinok').onclick=async()=>{const v=$('#pin').value;let ok;if(sb){const r=await sb.rpc('org_check',{p_pin:v});ok=r.data===true}else ok=v==='7887';if(ok){PIN=v;isOrg=true;document.body.classList.add('org');$('#pinbox').style.display='none';$('#pin').value='';fillOrg();renderLocks();msg('Modo Organizador activado');go('org')}else msg('Código incorrecto')};
+/* Render */
+function renderAll(){renderInicio();renderPyr();renderFood();renderGames();renderGift();renderSug();renderOrg();renderLocks();if(isOrg&&!document.activeElement.closest('#t-org'))fillOrg()}
+/* Arranque */
+food=FOOD0.map(x=>({...x,ts:1}));games=GAME0.map(x=>({...x,ts:1}));
+go('inicio');renderAll();tick();setInterval(tick,1000);
+if(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&window.supabase){sb=supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY);food=[];games=[];sugs=[];renderAll();load();
+sb.channel('fiesta').on('postgres_changes',{event:'*',schema:'public',table:'items'},load).on('postgres_changes',{event:'*',schema:'public',table:'cfg'},load).subscribe();setInterval(load,30000)}
+else{$('#offline').textContent='Modo demostración: configura Supabase en config.js para guardar datos compartidos.';$('#offline').style.display='block'}
+
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.id='snow';document.body.appendChild(c);const x=c.getContext('2d');let W,H;const f=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<80;i++)f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.8,v:.4+Math.random()*1.1,d:Math.random()*6.28,s:.3+Math.random()*.7});
+(function t(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.88)';x.beginPath();
+for(const p of f){p.d+=.01;p.x+=Math.sin(p.d)*p.s;p.y+=p.v;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}if(p.x>W+5)p.x=-5;if(p.x<-5)p.x=W+5;x.moveTo(p.x+p.r,p.y);x.arc(p.x,p.y,p.r,0,6.283)}
+x.fill();requestAnimationFrame(t)})()})();
+</script></body></html>
