@@ -68,9 +68,16 @@ nav button{background:rgba(13,24,54,.78);backdrop-filter:blur(4px)}
 <div class="card"><h2>¿Qué me toca?</h2><p class="muted">Escribe o elige tu nombre.</p>
 <input id="q" list="names" placeholder="Tu nombre…" autocomplete="off"><datalist id="names"></datalist>
 <div id="qres"></div></div>
+<div class="card"><h3>📌 No olviden</h3><div class="famchips"></div><p class="muted">⚠️ Habrá multa para quienes no vayan con el color de su familia. Queda avisado desde ahora.</p><p class="muted">🍬 Bocaditos: cada familia lleva al menos dos dulces diferentes.</p><p class="muted">🎤 Concurso de talentos a las 10:00 pm, con un representante por familia.</p></div>
 <div class="card"><h3>Resumen rápido</h3><p class="muted" id="resumen"></p></div>
 </section>
 
+<section id="t-programa"><h2>Programa de la fiesta 📅</h2>
+<div class="card"><h3>🤝 Acuerdos</h3>
+<div class="it"><b>🍬 Bocaditos:</b> cada familia lleva bocaditos, con al menos dos dulces diferentes.</div>
+<div class="it"><b>👕 Colores por familia:</b> cada familia viste su color en los juegos.<div class="famchips"></div><div class="lock">⚠️ Habrá multa para quienes no vayan con el color de su familia. Queda avisado desde ahora.</div></div>
+<div class="it"><b>🎤 Talentos:</b> cada familia presenta un representante a las 10:00 pm.</div></div>
+<div id="prog"></div></section>
 <section id="t-piramide"><h2>Pirámide de responsabilidades</h2><p class="muted">Toca a una persona para ver su rol y con quién se coordina. Toca el nombre de una comisión para ver qué hace.</p>
 <div class="card"><div class="pyr" id="pyr"></div></div><div id="pdet"></div>
 <button class="b alt" id="editMem">✏️ Editar integrantes</button></section>
@@ -81,7 +88,13 @@ nav button{background:rgba(13,24,54,.78);backdrop-filter:blur(4px)}
 <div id="fform" style="display:none;text-align:left"><input id="fn" placeholder="Tu nombre"><select id="fw"><option value="31">Almuerzo del 31</option><option value="c31">Cena del 31</option><option value="1">Almuerzo del 1.º</option></select><input id="fd" placeholder="Plato que propones"><input id="fo" placeholder="Nota breve (opcional)"><button class="b" id="fsend">Enviar propuesta</button></div></div>
 <div class="card org-only"><h3>Propuestas recibidas</h3><div id="flist"></div></div></section>
 
-<section id="t-juegos"><h2>Juegos de la fiesta 🎮</h2><p class="muted">Estos son los juegos que eligió el organizador. Mira el video para ver cómo se juega.</p>
+<section id="t-juegos"><h2>Juegos y talentos 🎮</h2>
+<div class="card"><h3>👕 Equipos por colores</h3><p class="muted">Cada familia juega con su color.</p><div class="famchips"></div><div class="lock">⚠️ Habrá multa para quienes no vayan con el color de su familia. Queda avisado desde ahora.</div></div>
+<div class="card"><h3>🎤 Concurso de talentos</h3><p class="muted">31 de diciembre, 10:00 pm. Cada familia presenta a un representante con su talento; después siguen los juegos.</p>
+<div id="tl"></div>
+<h4 style="margin-top:12px">Registrar o cambiar representante</h4><select id="tf"></select><input id="tn" placeholder="Nombre del representante"><input id="tt" placeholder="Talento (canto, baile, chiste…)">
+<button class="b" id="tsend">Registrar representante</button><p class="muted">Si cambian de representante, registren de nuevo: vale el último.</p></div>
+<h3 style="margin-top:18px">🎲 Los juegos</h3><p class="muted">Estos son los juegos que eligió el organizador. Mira el video para ver cómo se juega.</p>
 <div class="card org-only"><h3 id="gtitle">Agregar juego</h3><input id="gl" type="url" placeholder="Enlace de TikTok o YouTube (https://…)"><input id="gn" placeholder="Nombre del juego"><textarea id="gd" placeholder="Instrucciones (puedes dejarlas para después)"></textarea>
 <button class="b" id="gadd">Guardar juego</button><button class="b alt" id="gcancel" style="display:none">Cancelar</button></div>
 <div id="gwait" class="card" style="text-align:center"></div><div id="gcards"></div></section>
@@ -107,7 +120,7 @@ nav button{background:rgba(13,24,54,.78);backdrop-filter:blur(4px)}
 <footer><button id="orgbtn">Modo Organizador</button>
 <div id="pinbox" style="display:none"><input id="pin" type="password" inputmode="numeric" placeholder="Código" style="max-width:160px"><button class="b" id="pinok">Entrar</button></div></footer>
 <div id="msg"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -144,7 +157,7 @@ unlock:{food:false,games:false},ends:new Date(2026,11,11).getTime(),bought:false
 shop:[{t:'Pollo y carnes',d:false},{t:'Bebidas',d:true},{t:'Frutas para el ponche',d:false}],
 decoL:[{t:'Globos dorados y plateados',d:false},{t:'Guirnalda "2027"',d:false}],
 adult:[{t:'Brindis de medianoche',d:false},{t:'Música para bailar',d:false}]};
-let cfg=JSON.parse(JSON.stringify(DEF)),food=[],games=[],sugs=[],me='',sel='',isOrg=false;
+let cfg=JSON.parse(JSON.stringify(DEF)),food=[],games=[],sugs=[],talent=[],me='',sel='',isOrg=false;
 try{me=localStorage.getItem('me54')||''}catch(e){}
 const FOOD0=[{id:'s1',day:'31',who:'Mamá',dish:'Pavo al horno',note:'Con puré de manzana',votes:['Pedro']},{id:'s2',day:'31',who:'Antonio',dish:'Lomo saltado',note:'',votes:[]},{id:'s3',day:'1',who:'Evelyn',dish:'Caldo de gallina',note:'Para el recalentado',votes:[]}];
 const GAME0=[{id:'g1',who:'Luis',name:'Reto de mímica',url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ',votes:[]}];
@@ -153,7 +166,7 @@ const byC=c=>cfg.people.filter(p=>p.c===c),lead=c=>byC(c)[0];
 const orgOf=c=>{const o=byC('org'),i=KEYS.indexOf(c)-1;return o.length&&i>=0?o[i%o.length]:null};
 const find=n=>cfg.people.find(p=>norm(p.n)===norm(n)),findAll=n=>cfg.people.filter(p=>norm(p.n)===norm(n));
 /* Tabs */
-const TABS=[['inicio','🏠 Inicio'],['piramide','🔺 Pirámide'],['comida','🍽️ Comida'],['juegos','🎮 Juegos'],['regalos','🎁 Regalos'],['sugerencias','💡 Sugerencias'],['org','⚙️ Organizador']];
+const TABS=[['inicio','🏠 Inicio'],['programa','📅 Programa'],['piramide','🔺 Pirámide'],['comida','🍽️ Comida'],['juegos','🎮 Juegos'],['regalos','🎁 Regalos'],['sugerencias','💡 Sugerencias'],['org','⚙️ Organizador']];
 $('#tabs').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" class="${k==='org'?'org-only':''}">${l}</button>`).join('');
 function go(k){$$('section').forEach(s=>s.classList.toggle('on',s.id==='t-'+k));$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));scrollTo(0,0)}
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
@@ -167,14 +180,14 @@ const CFG=window.APP_CONFIG||{};let sb=null,PIN='';
 async function rpcW(op,tbl,id,col,data){const{error}=await sb.rpc('org_write',{p_pin:PIN,p_op:op,p_tbl:tbl,p_id:id,p_col:col,p_data:data});
 if(error){msg(/PIN/.test(error.message)?'Código de organizador incorrecto':'No se pudo guardar');return false}return true}
 function save(patch){cfg={...cfg,...patch};renderAll();if(sb)rpcW('set','cfg','main',null,cfg).then(load)}
-function putDoc(col,o){o.id=crypto.randomUUID();o.ts=Date.now();if(!sb){({food,games,sugs})[col].push(o);return renderAll()}
+function putDoc(col,o){o.id=crypto.randomUUID();o.ts=Date.now();if(!sb){({food,games,sugs,talent})[col].push(o);return renderAll()}
 const{id,ts,...data}=o;
 (col==='games'?rpcW('set','items',id,col,data):sb.from('items').insert({id,col,data,ts}).then(r=>{if(r.error){msg('No se pudo guardar');return false}return true})).then(load)}
 function upDoc(col,o){if(!sb)return renderAll();const{id,ts,...data}=o;rpcW('set','items',id,col,data).then(load)}
 function delDoc(col,id){rpcW('delete','items',id,col,{}).then(load)}
 async function load(){if(!sb)return;const[a,b]=await Promise.all([sb.from('cfg').select('data').eq('id','main').maybeSingle(),sb.from('items').select('*')]);
 if(a.error||b.error){$('#offline').style.display='block';return}$('#offline').style.display='none';if(a.data)cfg={...DEF,...a.data.data};
-const L=c=>b.data.filter(r=>r.col===c).map(r=>({...r.data,id:r.id,ts:Number(r.ts)}));food=L('food');games=L('games');sugs=L('sugs');renderAll()}
+const L=c=>b.data.filter(r=>r.col===c).map(r=>({...r.data,id:r.id,ts:Number(r.ts)}));food=L('food');games=L('games');sugs=L('sugs');talent=L('talent');renderAll()}
 /* Person info */
 function lines(p){const c=p.c,l=lead(c);let h='';
 if(c==='libre'){h='<li>No tienes comisión fija: apoya donde haga falta y avisa a un organizador si surge algo.</li>'}
@@ -266,6 +279,19 @@ if(w){const k=w.dataset.sw,a=sugs.filter(q=>q.c===k&&!q.sent);if(!a.length)retur
 const nm=byC(k).map(q=>q.n).join(', ');window.open('https://wa.me/?text='+encodeURIComponent('Hola '+(nm||'equipo')+' 👋 Sugerencias para '+COMM[k].t+':\n'+a.map(q=>'• '+q.text+' ('+q.who+')').join('\n')),'_blank','noopener')}
 if(t){const q=sugs.find(z=>z.id===t.dataset.ss);if(q){q.sent=!q.sent;upDoc('sugs',q);renderSug()}}
 if(x){const q=sugs.find(z=>z.id===x.dataset.sx);if(!q)return;if(sb)delDoc('sugs',q.id);else{sugs=sugs.filter(z=>z!==q);renderAll()}}};
+/* Familias, programa y talentos */
+const FAM=[{k:'atencio',n:'Familia Atencio',c:'Rojo',h:'#e53935'},{k:'yosuel',n:'Familia Yosuel',c:'Celeste',h:'#4fc3f7'},{k:'jaime',n:'Familia Jaime',c:'Verde',h:'#43a047',x:'Doris'},{k:'antonio',n:'Familia Antonio',c:'Amarillo',h:'#fdd835'},{k:'mari',n:'Familia Mari',c:'Blanco',h:'#f5f5f5'}];
+const dot=h=>`<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${h};border:1px solid rgba(255,255,255,.7);vertical-align:-2px"></span>`;
+function renderFam(){$$('.famchips').forEach(e=>e.innerHTML=FAM.map(f=>`<span class="chip" style="cursor:default">${dot(f.h)} ${esc(f.n.replace('Familia ',''))} = <b>${f.c}</b>${f.x?' ('+esc(f.x)+')':''}</span>`).join(''))}
+const PROG=[['🛒 Antes de la fiesta',[['Del 29 de dic hasta la mañana del 31 (máx. 10:00 am)','Compras: conseguir lo necesario, con las listas que pasa cada comisión','compras']]],
+['🎆 31 de diciembre',[['10:00 am – 1:00 pm','🍲 Almuerzo del 31','alm31'],['Hasta las 6:00 pm','🎈 Decoración lista: sala adornada','deco'],['6:00 pm – 9:00 pm','🍽️ Cena del 31','cena31'],['9:00 pm','🎲 Primera parte de los juegos','juegos'],['10:00 pm','🎤 Concurso de talentos (un representante por familia); luego siguen los juegos',''],['11:50 pm','🥂 El grupo de Brindis se prepara para recibir el Año Nuevo','brindis'],['12:00 am','🎉 ¡Feliz 2027! Brindis y festejo',''],['Después de festejar','🎁 Intercambio de regalos y luego se terminan los juegos','juegos'],['Después de los juegos','🥳 Compartir, hasta la hora que decidan','']]],
+['☀️ 1.º de enero',[['Temprano','🧹 Limpieza (1) junto con Compras, para empezar a cocinar el almuerzo',['limp1','compras']],['Hora por definir','🥘 Almuerzo del 1.º','alm1'],['Después del almuerzo','✨ Limpieza (2): devolver la casa a todo su esplendor','limp2']]]];
+function renderProg(){$('#prog').innerHTML=PROG.map(([t,a])=>`<div class="card"><h3>${esc(t)}</h3>`+a.map(([h,e,c])=>`<div class="it"><span class="tag">${esc(h)}</span> <b>${esc(e)}</b>${c?`<div class="muted">${[].concat(c).map(k=>COMM[k].t+': '+esc(byC(k).map(p=>p.n).join(', ')||'—')).join(' · ')}</div>`:''}</div>`).join('')+'</div>').join('')}
+function renderTalent(){const last={};[...talent].sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(x=>last[x.fam]=x);
+$('#tl').innerHTML=FAM.map(f=>{const x=last[f.k];return `<div class="it row">${dot(f.h)}<div class="grow"><b>${esc(f.n)}</b> <span class="muted">(${f.c})</span><div>${x?`🎤 <b>${esc(x.rep)}</b> — ${esc(x.talent||'talento por definir')}`:'<span class="muted">Aún sin representante</span>'}</div></div>${x?`<div class="org-only"><button class="chip" data-tx="${esc(x.id)}" aria-label="Quitar">✕</button></div>`:''}</div>`}).join('');
+const s=$('#tf');if(!s.options.length)s.innerHTML=FAM.map(f=>`<option value="${f.k}">${esc(f.n)} · ${f.c}</option>`).join('')}
+$('#tsend').onclick=()=>{const r=$('#tn').value.trim();if(!r)return msg('Escribe el nombre del representante');putDoc('talent',{fam:$('#tf').value,rep:r,talent:$('#tt').value.trim()});$('#tn').value='';$('#tt').value='';msg('¡Representante registrado!')};
+$('#tl').onclick=e=>{const x=e.target.closest('[data-tx]');if(!x)return;if(sb)delDoc('talent',x.dataset.tx);else{talent=talent.filter(q=>q.id!==x.dataset.tx);renderAll()}};
 /* Organizador */
 function renderOrg(){$('#u-food').checked=cfg.unlock.food;}
 function fillOrg(){
@@ -278,7 +304,7 @@ $('#savepairs').onclick=()=>{const o={};$('#ta-pairs').value.split('\n').forEach
 $('#orgbtn').onclick=()=>{$('#pinbox').style.display=$('#pinbox').style.display==='none'?'block':'none'};
 $('#pinok').onclick=async()=>{const v=$('#pin').value;let ok;if(sb){const r=await sb.rpc('org_check',{p_pin:v});ok=r.data===true}else ok=v==='7887';if(ok){PIN=v;isOrg=true;document.body.classList.add('org');$('#pinbox').style.display='none';$('#pin').value='';fillOrg();renderLocks();msg('Modo Organizador activado');go('org')}else msg('Código incorrecto')};
 /* Render */
-function renderAll(){renderInicio();renderPyr();renderFood();renderGames();renderGift();renderSug();renderOrg();renderLocks();if(isOrg&&!document.activeElement.closest('#t-org'))fillOrg()}
+function renderAll(){renderInicio();renderPyr();renderFood();renderGames();renderGift();renderSug();renderFam();renderProg();renderTalent();renderOrg();renderLocks();if(isOrg&&!document.activeElement.closest('#t-org'))fillOrg()}
 /* Arranque */
 food=FOOD0.map(x=>({...x,ts:1}));games=GAME0.map(x=>({...x,ts:1}));
 go('inicio');renderAll();tick();setInterval(tick,1000);
